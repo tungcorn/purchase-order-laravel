@@ -15,12 +15,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('DonNhapHang', function (Blueprint $table) {
-            $table->date('NgayNhap')->default(DB::raw('GETDATE()'))->after('FK_Id_NCC');
+            $table->date('NgayNhap')->default(date('Y-m-d'))->after('FK_Id_NCC');
         });
 
-        Schema::table('DonNhapHang', function (Blueprint $table) {
-            $table->date('NgayNhap')->default(null)->change();
-        });
+        if (DB::getDriverName() !== 'sqlite') {
+            Schema::table('DonNhapHang', function (Blueprint $table) {
+                $table->date('NgayNhap')->default(null)->change();
+            });
+        }
     }
 
     public function down(): void
