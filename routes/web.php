@@ -19,5 +19,5 @@ Route::resource('loai-hang', LoaiHangController::class)->only(['index', 'store',
 // Mặt hàng routes
 Route::resource('mat-hang', MatHangController::class)->only(['index', 'store', 'update', 'destroy']);
 
-// Đơn nhập hàng (resource đầy đủ)
-Route::resource('don-nhap', DonNhapHangController::class);
+// Đơn nhập hàng
+Route::resource('don-nhap', DonNhapHangController::class)->only(['index', 'create', 'store']);

@@ -2,7 +2,7 @@
  * Xử lý tương tác trang danh sách đơn nhập hàng.
  *
  * 1. Click vào dòng NCC → toggle checkbox và submit form lọc.
- * 2. Click nút "Chi tiết" → mở Modal hiển thị chi tiết đơn hàng.
+ * 2. Click nút "Chi tiết" -> mở Modal hiển thị chi tiết đơn hàng.
  *    Dữ liệu chi tiết đã render sẵn trong div ẩn (detailContent_*),
  *    JS lấy innerHTML inject vào modal body rồi show modal.
  */
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Click nút Chi tiết → mở modal
+    // Click nút Chi tiết -> mở modal
     document.querySelectorAll('.btn-chi-tiet').forEach(function (btn) {
         btn.addEventListener('click', function (e) {
             e.stopPropagation();
@@ -55,11 +55,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Click vào dòng đơn hàng → mở modal (trừ khi click nút Sửa/Xóa)
+    // Click vào dòng đơn hàng -> mở modal chi tiết
     document.querySelectorAll('#tblDonNhap tbody tr').forEach(function (row) {
         row.style.cursor = 'pointer';
-        row.addEventListener('click', function (e) {
-            if (e.target.closest('.btn-warning') || e.target.closest('.btn-danger')) return;
+        row.addEventListener('click', function () {
 
             var btn = row.querySelector('.btn-chi-tiet');
             if (btn) {

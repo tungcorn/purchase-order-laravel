@@ -33,7 +33,7 @@
                 <table class="table table-hover table-sm align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th style="width: 45px" class="text-center">Chọn</th>
+                            <th style="width: 55px" class="text-center">Chọn</th>
                             <th>Tên nhà cung cấp</th>
                             <th>Địa chỉ</th>
                             <th style="width: 200px">Email</th>
@@ -130,16 +130,10 @@
                         </td>
                         <td class="text-end fw-medium">{{ number_format($tongTien) }} ₫</td>
                         <td class="text-center">
-                            {{-- Nút hành động: Xem chi tiết (Modal), Sửa, Xóa --}}
+                            {{-- Nút hành động: Xem chi tiết (Modal) --}}
                             <button class="btn btn-sm btn-primary btn-chi-tiet"
                                     data-don-id="{{ $don->Id_DonNhapHang }}" title="Xem chi tiết">
                                 <i class="bi bi-eye"></i>
-                            </button>
-                            <button class="btn btn-sm btn-warning" title="Sửa">
-                                <i class="bi bi-pencil-square"></i>
-                            </button>
-                            <button class="btn btn-sm btn-danger" title="Xóa">
-                                <i class="bi bi-trash"></i>
                             </button>
                         </td>
                     </tr>
@@ -176,7 +170,7 @@
 </div>
 
 {{-- ==================== MODAL XEM CHI TIẾT ĐƠN ==================== --}}
-{{-- Modal Bootstrap duy nhất — nội dung được JS populate từ div ẩn khi click nút 👁. --}}
+{{-- Modal Bootstrap duy nhất — nội dung được JS populate từ div ẩn khi click nút Chi tiết. --}}
 <div class="modal fade" id="modalChiTiet" tabindex="-1" aria-labelledby="modalChiTietLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content border-0 shadow">

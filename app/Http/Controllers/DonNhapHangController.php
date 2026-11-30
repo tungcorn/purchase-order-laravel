@@ -153,9 +153,4 @@ class DonNhapHangController extends Controller
             return back()->with('error', 'Có lỗi xảy ra: ' . $e->getMessage());
         }
     }
-
-    public function show(DonNhapHang $donNhapHang) {}
-    public function edit(DonNhapHang $donNhapHang) {}
-    public function update(Request $request, DonNhapHang $donNhapHang) {}
-    public function destroy(DonNhapHang $donNhapHang) {}
 }
